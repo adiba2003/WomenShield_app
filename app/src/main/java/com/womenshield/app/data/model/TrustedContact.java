@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey;
 public class TrustedContact {
     @PrimaryKey(autoGenerate = true)
     public long id;
+    public long userId;
     public String name;
     public String phone;
     public String relationship;
@@ -14,8 +15,9 @@ public class TrustedContact {
     public boolean smsEnabled;
     public boolean callEnabled;
 
-    public TrustedContact(String name, String phone, String relationship,
+    public TrustedContact(long userId, String name, String phone, String relationship,
                           boolean isPrimary, boolean smsEnabled, boolean callEnabled) {
+        this.userId = userId;
         this.name = name;
         this.phone = phone;
         this.relationship = relationship;

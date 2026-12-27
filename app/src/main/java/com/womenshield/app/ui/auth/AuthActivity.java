@@ -82,6 +82,8 @@ public class AuthActivity extends AppCompatActivity {
                 UserAccount user = repository.registerUserSync(username, email, phone, pass);
                 runOnUiThread(() -> {
                     if (user != null) {
+                        com.womenshield.app.core.LiveShieldState.resetForUserSwitch();
+                        prefs.setCurrentUserId(user.id);
                         prefs.setUserName(user.username);
                         prefs.setUserEmail(user.email);
                         prefs.setLoggedIn(true);
@@ -97,6 +99,8 @@ public class AuthActivity extends AppCompatActivity {
                 UserAccount user = repository.loginUserSync(email, pass);
                 runOnUiThread(() -> {
                     if (user != null) {
+                        com.womenshield.app.core.LiveShieldState.resetForUserSwitch();
+                        prefs.setCurrentUserId(user.id);
                         prefs.setUserName(user.username);
                         prefs.setUserEmail(user.email);
                         prefs.setLoggedIn(true);

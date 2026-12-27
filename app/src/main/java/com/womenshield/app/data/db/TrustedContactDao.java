@@ -14,11 +14,11 @@ import java.util.List;
 
 @Dao
 public interface TrustedContactDao {
-    @Query("SELECT * FROM trusted_contacts ORDER BY isPrimary DESC, name ASC")
-    LiveData<List<TrustedContact>> observeAll();
+    @Query("SELECT * FROM trusted_contacts WHERE userId = :userId ORDER BY isPrimary DESC, name ASC")
+    LiveData<List<TrustedContact>> observeAllForUser(long userId);
 
-    @Query("SELECT * FROM trusted_contacts ORDER BY isPrimary DESC, name ASC")
-    List<TrustedContact> getAll();
+    @Query("SELECT * FROM trusted_contacts WHERE userId = :userId ORDER BY isPrimary DESC, name ASC")
+    List<TrustedContact> getAllForUser(long userId);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(TrustedContact contact);
@@ -29,9 +29,6 @@ public interface TrustedContactDao {
     @Delete
     void delete(TrustedContact contact);
 
-    @Query("UPDATE trusted_contacts SET isPrimary = 0")
-    void clearPrimary();
-
-    @Query("SELECT COUNT(*) FROM trusted_contacts")
-    int count();
+    @Query("UPDATE trusted_contacts SET isPrimary = 0 WHERE userId = :userId")
+    void clearPrimaryForUser(long userId);
 }

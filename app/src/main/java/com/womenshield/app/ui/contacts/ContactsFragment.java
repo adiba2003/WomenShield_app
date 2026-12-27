@@ -79,6 +79,7 @@ public class ContactsFragment extends Fragment {
                         return;
                     }
                     repository.saveContactAsync(new TrustedContact(
+                            repository.currentUserId(),
                             name, phone, rel.isEmpty() ? "Guardian" : rel,
                             db.cbPrimary.isChecked(), true, true));
                 })

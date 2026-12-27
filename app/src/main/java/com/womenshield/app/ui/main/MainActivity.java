@@ -49,6 +49,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         prefs = new ShieldPreferences(this);
+        if (!prefs.isLoggedIn()) {
+            Intent login = new Intent(this, com.womenshield.app.ui.auth.AuthActivity.class);
+            login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            login.putExtra("START_LOGIN", true);
+            startActivity(login);
+            finish();
+            return;
+        }
         volumeDetector = new VolumePatternDetector(() -> {
             if (prefs.isVolumeTriggerEnabled() && !LiveShieldState.isEmergencyRunning()) {
                 Toast.makeText(this, "Silent Volume Pattern Triggered!", Toast.LENGTH_SHORT).show();

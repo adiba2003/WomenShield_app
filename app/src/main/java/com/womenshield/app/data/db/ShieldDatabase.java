@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
                 UserAccount.class,
                 IncidentReport.class
         },
-        version = 3,
+        version = 4,
         exportSchema = false
 )
 public abstract class ShieldDatabase extends RoomDatabase {

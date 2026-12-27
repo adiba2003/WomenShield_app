@@ -30,12 +30,17 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvActiveAccountInfo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Real-time triggers, stealth mode &amp; SHA-256 evidence"
-                android:textColor="#FFF0F6"
-                android:textSize="13sp" />
+                android:layout_marginTop="4dp"
+                android:background="#28FFFFFF"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="Account: User"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout

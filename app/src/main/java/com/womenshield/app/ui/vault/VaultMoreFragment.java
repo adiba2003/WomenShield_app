@@ -59,6 +59,9 @@ public class VaultMoreFragment extends Fragment {
 
         setupToggles();
         setupLists();
+        String email = prefs.getUserEmail();
+        binding.tvActiveAccountInfo.setText("Account: " + prefs.getUserName()
+                + (email.isEmpty() ? "" : " (" + email + ")"));
     }
 
     private void setupToggles() {
@@ -108,9 +111,8 @@ public class VaultMoreFragment extends Fragment {
                             return;
                         }
                         com.womenshield.app.utils.SirenManager.stop();
-                        prefs.setLoggedIn(false);
-                        prefs.setUserEmail("");
-                        prefs.setUserName("WomenShield User");
+                        prefs.clearSession();
+                        com.womenshield.app.core.LiveShieldState.resetForUserSwitch();
                         Intent i = new Intent(requireContext(), com.womenshield.app.ui.auth.AuthActivity.class);
                         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         i.putExtra("START_LOGIN", true);

@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey;
 public class EvidenceRecord {
     @PrimaryKey(autoGenerate = true)
     public long id;
+    public long userId;
     public String sessionId;
     public String type; // AUDIO, BEACON, NOTE
     public String title;
@@ -18,9 +19,10 @@ public class EvidenceRecord {
     public int durationSec;
     public boolean synced;
 
-    public EvidenceRecord(String sessionId, String type, String title, String filePath,
+    public EvidenceRecord(long userId, String sessionId, String type, String title, String filePath,
                           long timestamp, double latitude, double longitude,
                           String sha256Hash, int durationSec, boolean synced) {
+        this.userId = userId;
         this.sessionId = sessionId;
         this.type = type;
         this.title = title;

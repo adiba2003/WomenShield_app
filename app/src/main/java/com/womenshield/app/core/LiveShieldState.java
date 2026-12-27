@@ -136,4 +136,10 @@ public class LiveShieldState {
         current = next;
         liveData.postValue(next.copy());
     }
+
+    /** Completely clears all in-memory telemetry when switching accounts or signing out. */
+    public static synchronized void resetForUserSwitch() {
+        current = new LiveTelemetry();
+        liveData.postValue(current.copy());
+    }
 }

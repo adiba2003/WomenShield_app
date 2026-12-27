@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey;
 public class IncidentReport {
     @PrimaryKey(autoGenerate = true)
     public long id;
+    public long userId;
     public String category;
     public String severity;
     public String description;
@@ -17,9 +18,10 @@ public class IncidentReport {
     public String status;
     public long timestamp;
 
-    public IncidentReport(String category, String severity, String description,
+    public IncidentReport(long userId, String category, String severity, String description,
                           boolean isAnonymous, double latitude, double longitude,
                           String evidenceNote, String status, long timestamp) {
+        this.userId = userId;
         this.category = category;
         this.severity = severity;
         this.description = description;

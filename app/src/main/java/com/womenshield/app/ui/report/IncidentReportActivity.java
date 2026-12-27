@@ -62,6 +62,7 @@ public class IncidentReportActivity extends AppCompatActivity {
 
         LiveShieldState.LiveTelemetry cur = LiveShieldState.getSnapshot();
         repository.submitIncidentReportAsync(new IncidentReport(
+                repository.currentUserId(),
                 category, severity, desc, binding.cbAnonymous.isChecked(),
                 cur.latitude, cur.longitude, "", "SUBMITTED", System.currentTimeMillis()));
         binding.etIncidentDesc.setText("");

@@ -13,8 +13,8 @@ import java.util.List;
 
 @Dao
 public interface EvidenceDao {
-    @Query("SELECT * FROM evidence_records ORDER BY timestamp DESC")
-    LiveData<List<EvidenceRecord>> observeAll();
+    @Query("SELECT * FROM evidence_records WHERE userId = :userId ORDER BY timestamp DESC")
+    LiveData<List<EvidenceRecord>> observeAllForUser(long userId);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(EvidenceRecord record);

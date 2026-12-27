@@ -12,8 +12,8 @@ import java.util.List;
 
 @Dao
 public interface IncidentReportDao {
-    @Query("SELECT * FROM incident_reports ORDER BY timestamp DESC")
-    LiveData<List<IncidentReport>> observeAll();
+    @Query("SELECT * FROM incident_reports WHERE userId = :userId ORDER BY timestamp DESC")
+    LiveData<List<IncidentReport>> observeAllForUser(long userId);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(IncidentReport report);

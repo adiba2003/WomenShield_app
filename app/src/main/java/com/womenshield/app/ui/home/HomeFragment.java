@@ -157,9 +157,8 @@ public class HomeFragment extends Fragment {
                         return;
                     }
                     SirenManager.stop();
-                    prefs.setLoggedIn(false);
-                    prefs.setUserEmail("");
-                    prefs.setUserName("WomenShield User");
+                    prefs.clearSession();
+                    LiveShieldState.resetForUserSwitch();
                     Intent intent = new Intent(requireContext(), com.womenshield.app.ui.auth.AuthActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     intent.putExtra("START_LOGIN", true);

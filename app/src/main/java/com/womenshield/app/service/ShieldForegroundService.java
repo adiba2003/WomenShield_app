@@ -277,7 +277,7 @@ public class ShieldForegroundService extends Service implements LocationListener
         requestLocationUpdatesSafely();
 
         ShieldDatabase.DB_EXECUTOR.execute(() -> {
-            SosSessionLog log = new SosSessionLog(sessionId, now, null, source, "NORMAL",
+            SosSessionLog log = new SosSessionLog(sessionId, prefs.getCurrentUserId(), now, null, source, "NORMAL",
                     cur.latitude, cur.longitude, cur.latitude, cur.longitude, 0, 0, battery);
             repository.startSosSessionSync(log);
 
@@ -389,7 +389,7 @@ public class ShieldForegroundService extends Service implements LocationListener
             ShieldDatabase.DB_EXECUTOR.execute(() -> {
                 String hash = HashUtils.sha256File(file);
                 repository.saveEvidenceSync(new EvidenceRecord(
-                        sessionId, "AUDIO", "Ambient Audio Chunk", file.getAbsolutePath(),
+                        prefs.getCurrentUserId(), sessionId, "AUDIO", "Ambient Audio Chunk", file.getAbsolutePath(),
                         System.currentTimeMillis(), cur.latitude, cur.longitude, hash, 20, false));
                 LiveShieldState.update(s -> s.audioChunksRecorded += 1);
             });
@@ -400,7 +400,7 @@ public class ShieldForegroundService extends Service implements LocationListener
         long now = System.currentTimeMillis();
         String hash = HashUtils.sha256(sessionId + "|" + title + "|" + lat + "|" + lng + "|" + now);
         repository.saveEvidenceSync(new EvidenceRecord(
-                sessionId, "BEACON", title, "", now, lat, lng, hash, 0, false));
+                prefs.getCurrentUserId(), sessionId, "BEACON", title, "", now, lat, lng, hash, 0, false));
     }
 
     private void sendLastBreathBeacon() {
