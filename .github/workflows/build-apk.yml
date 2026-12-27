@@ -1,12 +1,16 @@
-name: Build WomenShield APK
+name: Build & Deploy WomenShield APK
 
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-debug-apk:
+  build-and-release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -36,12 +40,38 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK (Java + Android XML)
+      - name: Build Debug APK (Pure Java + Android XML)
         run: gradle assembleDebug --stacktrace --no-daemon
 
-      - name: Upload WomenShield APK
+      - name: Prepare Versioned APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk WomenShield-v1.0.0.apk
+          ls -lh WomenShield-v1.0.0.apk
+
+      - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: WomenShield-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: WomenShield-v1.0.0.apk
           retention-days: 30
+
+      - name: Publish Permanent GitHub Release Download Link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "WomenShield Android App (Latest APK)"
+          body: |
+            ### WomenShield — Real-Time Women's Safety App (Pure Java + Android XML)
+            Download **`WomenShield-v1.0.0.apk`** below and install on any Android 7.0+ phone (or run online via Appetize.io!).
+
+            **Highlights:**
+            - Multi-user isolated accounts (Room DB v4 + per-user encrypted preferences)
+            - Real-time GPS tracking, offline SMS fallback, Loud Siren & Walk With Me timer
+            - Dual-PIN Duress Fake-Cancel (`1234` real / `9999` covert duress) & Calculator Stealth (`911=`)
+            - 20s SHA-256 tamper-proof audio evidence vault
+            - Women Laws, 6 National Helplines, 2 Embedded Self-Defense Videos, Haversine Nearby Police/Hospital
+            - Community Safe Map (OSMDroid) & Anonymous Incident Reporting
+          files: WomenShield-v1.0.0.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
