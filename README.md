@@ -93,15 +93,3 @@ WomenShield_app/
 2. **On Android Phone:** Open the APK, allow *"Install unknown apps"* if prompted, and grant Location, Microphone, SMS, Phone, and Notification permissions.
 3. **Without a Phone (Browser Demo):** Upload the APK to [Appetize.io](https://appetize.io/upload) or open in BlueStacks / Android Studio.
 4. **Optional Cross-Device Cloud Sync:** Follow [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
-
----
-
-## Team — CSE 318 (BUBT)
-
-- **Syeda Adiba Noshin** (22235103149)
-- **Farzia Tasnim** (22235103157)
-- **Jebunnesa Jamal** (22235103160)
-- **Jannatul Ferdous** (22235103173)
-- **Jannatul Mahjabin Mithi** (22235103184)
-
-*Supervised by Shampa Banik, Lecturer, Department of CSE, Bangladesh University of Business and Technology (BUBT).*
