@@ -43,8 +43,9 @@ public class WelcomeActivity extends AppCompatActivity {
             finish();
         });
 
+        binding.btnQuickSkip.setText("Already have an account? Login →");
         binding.btnQuickSkip.setOnClickListener(v -> {
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, AuthActivity.class).putExtra("START_LOGIN", true));
             finish();
         });
     }

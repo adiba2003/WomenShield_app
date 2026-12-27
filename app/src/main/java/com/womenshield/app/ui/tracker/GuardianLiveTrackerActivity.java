@@ -60,17 +60,17 @@ public class GuardianLiveTrackerActivity extends AppCompatActivity {
             binding.trackerMap.invalidate();
 
             if (st.mode == LiveShieldState.ShieldMode.DURESS_SILENT) {
-                binding.tvTrackerMode.setText("MODE: CRITICAL DURESS (FAKE CANCELLED ON USER PHONE!)");
-                binding.tvTrackerMode.setTextColor(ContextCompat.getColor(this, R.color.ws_danger_red));
+                binding.tvTrackerMode.setText("MODE: CRITICAL DURESS (COVERT ALERT!)");
+                binding.tvTrackerMode.setTextColor(Color.parseColor("#FFE066"));
                 binding.tvTrackerDuressNotice.setText("⚠ DO NOT call user back loudly — covert emergency!");
             } else if (st.mode == LiveShieldState.ShieldMode.SOS_ACTIVE) {
                 binding.tvTrackerMode.setText("MODE: ACTIVE SOS BROADCAST");
-                binding.tvTrackerMode.setTextColor(ContextCompat.getColor(this, R.color.ws_coral));
-                binding.tvTrackerDuressNotice.setText("Streaming live route & 20s SHA-256 audio evidence");
+                binding.tvTrackerMode.setTextColor(Color.WHITE);
+                binding.tvTrackerDuressNotice.setText("Streaming live GPS & 20s SHA-256 audio evidence");
             } else {
                 binding.tvTrackerMode.setText("MODE: STANDBY MONITOR");
-                binding.tvTrackerMode.setTextColor(ContextCompat.getColor(this, R.color.ws_safe_teal));
-                binding.tvTrackerDuressNotice.setText("No active alert. Ready for instant real-time stream.");
+                binding.tvTrackerMode.setTextColor(Color.parseColor("#D9FFF4"));
+                binding.tvTrackerDuressNotice.setText("No active alert. Ready for real-time stream.");
             }
 
             binding.tvTrackerCoords.setText(String.format(Locale.US,

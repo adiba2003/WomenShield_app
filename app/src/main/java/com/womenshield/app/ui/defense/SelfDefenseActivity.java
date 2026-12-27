@@ -1,10 +1,15 @@
 package com.womenshield.app.ui.defense;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -14,16 +19,24 @@ import com.google.android.material.card.MaterialCardView;
 import com.womenshield.app.databinding.ActivitySelfDefenseBinding;
 
 public class SelfDefenseActivity extends AppCompatActivity {
+    private static final String VIDEO_1_ID = "oGI7Wj9ATVc";
+    private static final String VIDEO_2_ID = "3chuY_ejPL8";
+
+    private ActivitySelfDefenseBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ActivitySelfDefenseBinding binding = ActivitySelfDefenseBinding.inflate(getLayoutInflater());
+        binding = ActivitySelfDefenseBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         binding.btnDefenseBack.setOnClickListener(v -> finish());
-        binding.btnWatchDefenseVideos.setOnClickListener(v -> startActivity(new Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://www.youtube.com/results?search_query=women+self+defense+basic+techniques"))));
+
+        setupVideoPlayer(binding.webVideo1, VIDEO_1_ID);
+        setupVideoPlayer(binding.webVideo2, VIDEO_2_ID);
+
+        binding.btnOpenVideo1.setOnClickListener(v -> openYouTube(VIDEO_1_ID));
+        binding.btnOpenVideo2.setOnClickListener(v -> openYouTube(VIDEO_2_ID));
 
         String[][] moves = {
                 {"ESCAPE", "1. Wrist Grab Release", "Rotate your wrist sharply toward the attacker's THUMB (weakest point of the grip) while pulling your elbow back. Create distance and shout loudly."},
@@ -77,5 +90,50 @@ public class SelfDefenseActivity extends AppCompatActivity {
             card.addView(inner);
             binding.defenseContainer.addView(card);
         }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void setupVideoPlayer(WebView webView, String videoId) {
+        WebSettings ws = webView.getSettings();
+        ws.setJavaScriptEnabled(true);
+        ws.setDomStorageEnabled(true);
+        ws.setMediaPlaybackRequiresUserGesture(false);
+        ws.setLoadWithOverviewMode(true);
+        ws.setUseWideViewPort(true);
+        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new WebViewClient());
+
+        String html = "<!DOCTYPE html><html><body style='margin:0;padding:0;background:#000;'>"
+                + "<iframe width='100%' height='100%' "
+                + "src='https://www.youtube.com/embed/" + videoId + "?rel=0&modestbranding=1' "
+                + "frameborder='0' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen>"
+                + "</iframe></body></html>";
+        webView.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null);
+    }
+
+    private void openYouTube(String videoId) {
+        startActivity(new Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://www.youtube.com/watch?v=" + videoId)));
+    }
+
+    @Override
+    protected void onPause() {
+        binding.webVideo1.onPause();
+        binding.webVideo2.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        binding.webVideo1.onResume();
+        binding.webVideo2.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        binding.webVideo1.destroy();
+        binding.webVideo2.destroy();
+        super.onDestroy();
     }
 }

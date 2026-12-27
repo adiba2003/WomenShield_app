@@ -101,28 +101,22 @@ public class ShieldForegroundService extends Service implements LocationListener
         @Override
         public void run() {
             if (!LiveShieldState.isEmergencyRunning()) return;
-            tickCount++;
             long now = System.currentTimeMillis();
             int battery = readBatteryPercent();
+            // Always read real GPS telemetry (no simulated drift!)
+            updateWithLastKnownLocationIfAvailable();
             LiveShieldState.LiveTelemetry st = LiveShieldState.getSnapshot();
-            double lat, lng;
-            float speed;
-            if (now - lastGpsFixMs < 15000L) {
-                lat = st.latitude;
-                lng = st.longitude;
-                speed = st.speedKmh;
-            } else {
-                lat = st.latitude + 0.00018 * Math.cos(tickCount * 0.35);
-                lng = st.longitude + 0.00022 * Math.sin(tickCount * 0.35);
-                speed = 4.2f + (tickCount % 3) * 0.6f;
-            }
-            GeoBreadcrumb crumb = new GeoBreadcrumb(lat, lng, speed,
-                    (now - lastGpsFixMs < 15000L) ? st.accuracyMeters : 6.5f, battery, now);
+
+            GeoBreadcrumb crumb = new GeoBreadcrumb(
+                    st.latitude, st.longitude, st.speedKmh, st.accuracyMeters, battery, now);
             LiveShieldState.appendBreadcrumb(crumb);
 
             if (st.mode != LiveShieldState.ShieldMode.DURESS_SILENT) {
                 String t = new SimpleDateFormat("hh:mm:ss a", Locale.US).format(new Date(now));
-                LiveShieldState.update(s -> s.lastSyncText = "Synced • " + t);
+                boolean hasFix = (now - lastGpsFixMs < 30000L) && lastGpsFixMs > 0L;
+                LiveShieldState.update(s -> s.lastSyncText = hasFix
+                        ? "Live GPS synced • " + t
+                        : "Waiting for GPS signal • " + t);
             }
 
             final String sessionId = st.sessionId;
@@ -266,7 +260,7 @@ public class ShieldForegroundService extends Service implements LocationListener
                 : "WS-" + UUID.randomUUID().toString().substring(0, 8);
         long now = System.currentTimeMillis();
         int battery = readBatteryPercent();
-        int helpers = prefs.isCommunityAlertEnabled() ? 4 : 0;
+        int helpers = 0; // Real nearby helper count comes from cloud backend when Firebase is linked
 
         lastBreathSent = false;
         LiveShieldState.update(s -> {
@@ -433,11 +427,39 @@ public class ShieldForegroundService extends Service implements LocationListener
                 == PackageManager.PERMISSION_GRANTED;
         if (!fine && !coarse || locationManager == null) return;
         try {
+            updateWithLastKnownLocationIfAvailable();
             if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 3000L, 2f, this);
             }
             if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 4000L, 5f, this);
+            }
+        } catch (Exception ignored) {}
+    }
+
+    @SuppressLint("MissingPermission")
+    private void updateWithLastKnownLocationIfAvailable() {
+        if (locationManager == null) return;
+        boolean fine = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        boolean coarse = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        if (!fine && !coarse) return;
+        try {
+            Location gps = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+            Location net = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+            Location best = gps;
+            if (best == null || (net != null && net.getTime() > best.getTime())) best = net;
+            if (best != null && best.getTime() > lastGpsFixMs) {
+                lastGpsFixMs = best.getTime();
+                final Location chosen = best;
+                LiveShieldState.update(s -> {
+                    s.latitude = chosen.getLatitude();
+                    s.longitude = chosen.getLongitude();
+                    s.accuracyMeters = chosen.getAccuracy();
+                    s.speedKmh = chosen.getSpeed() * 3.6f;
+                    s.batteryPercent = readBatteryPercent();
+                });
             }
         } catch (Exception ignored) {}
     }

@@ -74,11 +74,14 @@
     <!-- Bottom Risk Summary Card -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardMapSummary"
-        style="@style/WsCardStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="14dp"
-        app:cardBackgroundColor="#E6161326"
+        app:cardBackgroundColor="#F5FFFFFF"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="6dp"
+        app:strokeColor="#E8DAF5"
+        app:strokeWidth="1dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/fabAddPin"
         app:layout_constraintStart_toStartOf="parent">
@@ -93,8 +96,8 @@
                 android:id="@+id/tvMapZoneStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Community Radar • 5 pins nearby"
-                android:textColor="@color/ws_text_primary"
+                android:text="Community Radar"
+                android:textColor="#2E1B42"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -103,8 +106,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="4 verified Shield helpers within 1 km"
-                android:textColor="@color/ws_safe_teal"
+                android:text="Real-time GPS radar active"
+                android:textColor="#0F766E"
                 android:textSize="11sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

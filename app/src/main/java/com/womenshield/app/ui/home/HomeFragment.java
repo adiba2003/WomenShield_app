@@ -117,6 +117,8 @@ public class HomeFragment extends Fragment {
         binding.cardSirenTile.setOnClickListener(sirenClick);
         binding.btnQuickSirenTop.setOnClickListener(sirenClick);
 
+        binding.btnSignOutTop.setOnClickListener(v -> confirmSignOut());
+
         binding.cardReportTile.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), IncidentReportActivity.class)));
         binding.cardWalkWithMe.setOnClickListener(v ->
@@ -140,6 +142,30 @@ public class HomeFragment extends Fragment {
                     st.sessionId);
             SosShareHelper.openShareSheet(requireContext(), msg);
         });
+    }
+
+    private void confirmSignOut() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Sign Out?")
+                .setMessage(LiveShieldState.isEmergencyRunning()
+                        ? "An emergency SOS is currently active. Stop SOS with your PIN before signing out."
+                        : "Are you sure you want to sign out of WomenShield?")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Sign Out", (d, w) -> {
+                    if (LiveShieldState.isEmergencyRunning()) {
+                        Toast.makeText(requireContext(), "Stop active SOS first!", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    SirenManager.stop();
+                    prefs.setLoggedIn(false);
+                    prefs.setUserEmail("");
+                    prefs.setUserName("WomenShield User");
+                    Intent intent = new Intent(requireContext(), com.womenshield.app.ui.auth.AuthActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    intent.putExtra("START_LOGIN", true);
+                    startActivity(intent);
+                })
+                .show();
     }
 
     private void confirmStealthMode() {

@@ -3,200 +3,224 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ws_bg_primary"
+    android:background="#F7F5FF"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:paddingBottom="28dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Vault &amp; Smart Controls"
-            android:textColor="@color/ws_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Configure unique stealth triggers &amp; tamper-proof evidence"
-            android:textColor="@color/ws_text_secondary"
-            android:textSize="13sp" />
-
-        <!-- Protection Toggles Card -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/WsCardStyle"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:background="@drawable/bg_sunset_header"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vault &amp; Controls"
+                android:textColor="@color/ws_white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Real-time triggers, stealth mode &amp; SHA-256 evidence"
+                android:textColor="#FFF0F6"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#E8DAF5"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Triggers &amp; Stealth"
+                        android:textColor="#E6396E"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swShakeSos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Shake-to-SOS (3× rapid shake)"
+                        android:textColor="#2E1B42" />
+
+                    <TextView
+                        android:id="@+id/tvShakeSensLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Shake sensitivity: 6 / 10"
+                        android:textColor="#6B5A7A"
+                        android:textSize="11sp" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/sliderShakeSensitivity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stepSize="1"
+                        android:value="6"
+                        android:valueFrom="1"
+                        android:valueTo="10" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swVolumeTrigger"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Volume Button 3× Silent Trigger"
+                        android:textColor="#2E1B42" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swAutoAudio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Live 20s Audio Evidence Chunks"
+                        android:textColor="#2E1B42" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swLowBatteryBeacon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Last Breath Low-Battery Beacon (&lt;5%)"
+                        android:textColor="#2E1B42" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swCommunityAlert"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Community Radar Alerts"
+                        android:textColor="#2E1B42" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swStealthDisguise"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Calculator Camouflage Icon Mode"
+                        android:textColor="#B45309" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp">
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Triggers &amp; Stealth"
-                    android:textColor="@color/ws_coral"
-                    android:textSize="12sp"
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSetupDualPin"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_get_started_btn"
+                    android:text="Dual-PIN &amp; Code"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ws_white"
                     android:textStyle="bold" />
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swShakeSos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Shake-to-SOS (3× rapid shake)"
-                    android:textColor="@color/ws_text_primary" />
-
-                <TextView
-                    android:id="@+id/tvShakeSensLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Shake sensitivity: 6 / 10"
-                    android:textColor="@color/ws_text_secondary"
-                    android:textSize="11sp" />
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderShakeSensitivity"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:stepSize="1"
-                    android:value="6"
-                    android:valueFrom="1"
-                    android:valueTo="10" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swVolumeTrigger"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Volume Button 3× Silent Trigger"
-                    android:textColor="@color/ws_text_primary" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swAutoAudio"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Live 20s Audio Evidence Chunks"
-                    android:textColor="@color/ws_text_primary" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swLowBatteryBeacon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Last Breath Low-Battery Beacon (&lt;5%)"
-                    android:textColor="@color/ws_text_primary" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swCommunityAlert"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Nearby Helpers Radius Alert (1 km)"
-                    android:textColor="@color/ws_text_primary" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swStealthDisguise"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Calculator Camouflage Icon Mode"
-                    android:textColor="@color/ws_warning_amber" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnConfigFakeCall"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_teal_cta"
+                    android:text="Fake Caller Setup"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ws_white"
+                    android:textStyle="bold" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Dual PIN & Fake Caller Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/default_pin_note"
+                android:textColor="#6B5A7A"
+                android:textSize="11sp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSetupDualPin"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="Dual-PIN &amp; Code"
-                android:textAllCaps="false"
-                android:textColor="@color/ws_text_primary"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/ws_stroke_subtle" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Tamper-Proof Evidence Vault"
+                android:textColor="#3A224F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnConfigFakeCall"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:text="Fake Caller Setup"
-                android:textAllCaps="false"
-                android:textColor="@color/ws_text_primary"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/ws_stroke_subtle" />
+            <TextView
+                android:id="@+id/tvEvidenceEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="No evidence recorded yet. Trigger SOS to record timestamped audio &amp; SHA-256 beacons."
+                android:textColor="#7D6A8A"
+                android:textSize="12sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEvidence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Recent SOS Sessions"
+                android:textColor="#3A224F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSessions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSignOutVault"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_stop_cta"
+                android:text="SIGN OUT"
+                android:textColor="@color/ws_white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/default_pin_note"
-            android:textColor="@color/ws_text_muted"
-            android:textSize="11sp" />
-
-        <!-- Evidence Vault Section -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Tamper-Proof Evidence Vault"
-            android:textColor="@color/ws_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvEvidenceEmpty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="No evidence recorded yet. Trigger SOS to record timestamped audio &amp; SHA-256 beacons."
-            android:textColor="@color/ws_text_muted"
-            android:textSize="12sp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvEvidence"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:nestedScrollingEnabled="false" />
-
-        <!-- Recent Sessions -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Recent SOS Sessions"
-            android:textColor="@color/ws_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvSessions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"
-            android:nestedScrollingEnabled="false" />
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

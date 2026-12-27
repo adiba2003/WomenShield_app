@@ -120,7 +120,7 @@ public class SafeMapFragment extends Fragment {
         binding.tvMapZoneStatus.setText("Community Radar • " + filtered.size() + " pins shown");
         binding.tvMapHelperCount.setText(st.nearbyHelpersNotified > 0
                 ? st.nearbyHelpersNotified + " Shield helpers alerted nearby"
-                : "4 verified Shield helpers within 1 km");
+                : "Real-time community radar active • GPS ±" + (int) st.accuracyMeters + "m");
         binding.mapView.invalidate();
     }
 

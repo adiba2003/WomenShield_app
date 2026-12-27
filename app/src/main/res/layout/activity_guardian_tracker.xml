@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ws_bg_primary">
+    android:background="#FFF6FB">
 
     <LinearLayout
         android:id="@+id/trackerHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/ws_bg_secondary"
+        android:background="@drawable/bg_sunset_header"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="14dp"
@@ -37,8 +37,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Guardian Live Monitor"
-                android:textColor="@color/ws_text_primary"
-                android:textSize="16sp"
+                android:textColor="@color/ws_white"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -46,8 +46,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Mode: STANDBY"
-                android:textColor="@color/ws_safe_teal"
-                android:textSize="12sp" />
+                android:textColor="#FFF0F6"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
@@ -62,10 +63,14 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/trackerCard"
-        style="@style/WsCardStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="14dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="4dp"
+        app:strokeColor="#F1DCE8"
+        app:strokeWidth="1dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -80,8 +85,8 @@
                 android:id="@+id/tvTrackerCoords"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Coords: 23.746500, 90.376000"
-                android:textColor="@color/ws_text_primary"
+                android:text="Coords: Waiting for GPS..."
+                android:textColor="#2E1B42"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -90,8 +95,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Speed: 0 km/h • Battery: 86% • Breadcrumbs: 0"
-                android:textColor="@color/ws_text_secondary"
+                android:text="Speed: 0 km/h • Battery: --%"
+                android:textColor="#6B5A7A"
                 android:textSize="12sp" />
 
             <TextView
@@ -99,8 +104,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Alert channel: Encrypted live telemetry"
-                android:textColor="@color/ws_coral"
+                android:text="Live telemetry channel ready"
+                android:textColor="#E6396E"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

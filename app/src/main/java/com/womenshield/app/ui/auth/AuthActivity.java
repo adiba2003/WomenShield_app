@@ -29,15 +29,13 @@ public class AuthActivity extends AppCompatActivity {
         repository = new ShieldRepository(this);
         prefs = new ShieldPreferences(this);
 
+        isRegisterMode = !getIntent().getBooleanExtra("START_LOGIN", false);
         binding.tvToggleMode.setOnClickListener(v -> {
             isRegisterMode = !isRegisterMode;
             updateModeUi();
         });
         binding.btnAuthSubmit.setOnClickListener(v -> handleSubmit());
-        binding.btnContinueGuest.setOnClickListener(v -> {
-            prefs.setUserName("Guest User");
-            openDashboard();
-        });
+        binding.btnContinueGuest.setVisibility(View.GONE);
 
         updateModeUi();
     }

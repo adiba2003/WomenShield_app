@@ -3,14 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ws_bg_primary">
+    android:background="#FFF6FB">
 
     <LinearLayout
         android:id="@+id/headerContacts"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_sunset_header"
         android:orientation="vertical"
-        android:padding="18dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -19,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Trusted Guardians"
-            android:textColor="@color/ws_text_primary"
+            android:textColor="@color/ws_white"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -27,17 +30,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Receive live GPS, SMS fallback &amp; duress alerts"
-            android:textColor="@color/ws_text_secondary"
+            android:text="Receive live GPS, offline SMS &amp; duress alerts"
+            android:textColor="#FFF0F6"
             android:textSize="13sp" />
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardSmsTemplate"
-        style="@style/WsCardStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="18dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="14dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="2dp"
+        app:strokeColor="#F1DCE8"
+        app:strokeWidth="1dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContacts">
@@ -52,7 +60,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Emergency SMS Template"
-                android:textColor="@color/ws_coral"
+                android:textColor="#E6396E"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -62,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="EMERGENCY! I need immediate help. Please track my live location right now."
-                android:textColor="@color/ws_text_primary"
+                android:textColor="#3A224F"
                 android:textSize="13sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -73,7 +81,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
-        android:paddingHorizontal="18dp"
+        android:paddingHorizontal="16dp"
         android:paddingBottom="90dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -87,7 +95,7 @@
         android:layout_margin="18dp"
         android:text="Add Guardian"
         android:textColor="@color/ws_white"
-        app:backgroundTint="@color/ws_crimson"
+        app:backgroundTint="#E6396E"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/ws_white"
         app:layout_constraintBottom_toBottomOf="parent"

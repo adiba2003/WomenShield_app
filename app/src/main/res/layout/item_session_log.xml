@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/WsCardStyle"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp">
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="#E8DAF5"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,8 +26,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="WS-12A4B5C6"
-                android:textColor="@color/ws_text_primary"
+                android:text="WS-SESSION"
+                android:textColor="#2E1B42"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -34,7 +39,7 @@
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
                 android:text="NORMAL"
-                android:textColor="@color/ws_coral"
+                android:textColor="#E6396E"
                 android:textSize="9sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -44,8 +49,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Trigger: BUTTON • 12 breadcrumbs • 2 SMS"
-            android:textColor="@color/ws_text_secondary"
+            android:text="Trigger • Breadcrumbs • SMS"
+            android:textColor="#6B5A7A"
             android:textSize="11sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

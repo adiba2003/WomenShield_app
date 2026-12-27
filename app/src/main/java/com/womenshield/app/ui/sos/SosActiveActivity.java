@@ -60,7 +60,9 @@ public class SosActiveActivity extends AppCompatActivity {
             binding.tvLiveEvidenceStats.setText("Breadcrumbs: " + st.breadcrumbs.size()
                     + " • Audio chunks: " + st.audioChunksRecorded
                     + " • SMS sent: " + st.smsDispatchedCount);
-            binding.tvLiveHelpers.setText("Nearby Shield helpers alerted: " + st.nearbyHelpersNotified);
+            binding.tvLiveHelpers.setText(st.nearbyHelpersNotified > 0
+                    ? "Nearby Shield helpers alerted: " + st.nearbyHelpersNotified
+                    : "Real-time GPS & audio evidence active");
         });
     }
 

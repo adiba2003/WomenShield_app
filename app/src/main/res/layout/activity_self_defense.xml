@@ -42,7 +42,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Quick escape techniques &amp; video tutorials"
+                android:text="2 training videos &amp; quick escape techniques"
                 android:textColor="#FFE9F0"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -66,16 +66,122 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnWatchDefenseVideos"
+            <!-- Video 1 Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
-                android:text="Watch Self-Defense Video Tutorials"
-                android:textAllCaps="false"
-                app:backgroundTint="#E6396E"
-                app:cornerRadius="14dp"
-                app:icon="@drawable/ic_play" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:strokeColor="#F5D5E2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="VIDEO 1 • BEGINNER BASICS"
+                        android:textColor="#E6396E"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Women's Self-Defense Tips for Beginners"
+                        android:textColor="#2E1942"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <WebView
+                        android:id="@+id/webVideo1"
+                        android:layout_width="match_parent"
+                        android:layout_height="205dp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnOpenVideo1"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_get_started_btn"
+                        android:text="Open Video 1 in YouTube ↗"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ws_white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Video 2 Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:strokeColor="#F5D5E2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="VIDEO 2 • ESCAPE TECHNIQUES"
+                        android:textColor="#7C3AED"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="3 Life-Saving Self-Defense Techniques"
+                        android:textColor="#2E1942"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <WebView
+                        android:id="@+id/webVideo2"
+                        android:layout_width="match_parent"
+                        android:layout_height="205dp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnOpenVideo2"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_teal_cta"
+                        android:text="Open Video 2 in YouTube ↗"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ws_white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Step-by-Step Escape Moves"
+                android:textColor="#3A224F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

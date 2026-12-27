@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
                 UserAccount.class,
                 IncidentReport.class
         },
-        version = 2,
+        version = 3,
         exportSchema = false
 )
 public abstract class ShieldDatabase extends RoomDatabase {
@@ -86,12 +86,7 @@ public abstract class ShieldDatabase extends RoomDatabase {
                                 "SAFE", 23.7385, 90.3910, "999", 22, now)
                 ));
             }
-            if (db.contactDao().count() == 0) {
-                db.contactDao().insert(new TrustedContact(
-                        "Amma (Demo Guardian)", "01700000001", "Mother", true, true, true));
-                db.contactDao().insert(new TrustedContact(
-                        "Best Friend (Demo)", "01800000002", "Friend", false, true, false));
-            }
+            // No pre-seeded fake/demo contacts — real trusted guardians added by the user!
         });
     }
 }

@@ -95,6 +95,29 @@ public class VaultMoreFragment extends Fragment {
 
         binding.btnSetupDualPin.setOnClickListener(v -> showDualPinDialog());
         binding.btnConfigFakeCall.setOnClickListener(v -> showFakeCallerDialog());
+        binding.btnSignOutVault.setOnClickListener(v -> {
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Sign Out?")
+                    .setMessage(com.womenshield.app.core.LiveShieldState.isEmergencyRunning()
+                            ? "Stop active SOS with your PIN before signing out."
+                            : "Are you sure you want to sign out of WomenShield?")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Sign Out", (d, w) -> {
+                        if (com.womenshield.app.core.LiveShieldState.isEmergencyRunning()) {
+                            Toast.makeText(requireContext(), "Stop active SOS first!", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        com.womenshield.app.utils.SirenManager.stop();
+                        prefs.setLoggedIn(false);
+                        prefs.setUserEmail("");
+                        prefs.setUserName("WomenShield User");
+                        Intent i = new Intent(requireContext(), com.womenshield.app.ui.auth.AuthActivity.class);
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        i.putExtra("START_LOGIN", true);
+                        startActivity(i);
+                    })
+                    .show();
+        });
     }
 
     private void showDualPinDialog() {
