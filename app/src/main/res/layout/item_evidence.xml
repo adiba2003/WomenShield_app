@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/WsCardStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivEvidenceIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_status_pill_alert"
+            android:padding="8dp"
+            android:src="@drawable/ic_mic"
+            app:tint="@color/ws_coral" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvEvidenceTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ambient Audio Chunk"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvEvidenceMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="12:04 PM • 23.7465, 90.3760"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvEvidenceHash"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="SHA-256: a3b8f2…91d20e"
+                android:textColor="@color/ws_safe_teal"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnPlayEvidence"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Play Audio"
+            android:src="@drawable/ic_play"
+            app:tint="@color/ws_info_blue" />
+
+        <ImageButton
+            android:id="@+id/btnShareEvidence"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Share Hash Report"
+            android:src="@drawable/ic_share"
+            app:tint="@color/ws_text_secondary" />
+
+        <ImageButton
+            android:id="@+id/btnDeleteEvidence"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Delete Record"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/ws_text_muted" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

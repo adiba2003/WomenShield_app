@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "sessions": {
+      "$sessionId": {
+        ".read": "auth != null && (data.child('meta/ownerUid').val() === auth.uid || data.child('guardians/' + auth.uid).val() === true)",
+        ".write": "auth != null && (!data.exists() || data.child('meta/ownerUid').val() === auth.uid)"
+      }
+    }
+  }
+}

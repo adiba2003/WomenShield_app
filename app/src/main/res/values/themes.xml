@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WomenShield" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ws_crimson</item>
+        <item name="colorOnPrimary">@color/ws_white</item>
+        <item name="colorSecondary">@color/ws_violet</item>
+        <item name="colorOnSecondary">@color/ws_white</item>
+        <item name="colorSurface">@color/ws_surface_card</item>
+        <item name="colorOnSurface">@color/ws_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ws_surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/ws_text_secondary</item>
+        <item name="android:windowBackground">@color/ws_bg_primary</item>
+        <item name="android:statusBarColor">@color/ws_bg_primary</item>
+        <item name="android:navigationBarColor">@color/ws_bg_secondary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.WomenShield.Stealth" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/calc_btn_eq</item>
+        <item name="android:windowBackground">@color/calc_bg</item>
+        <item name="android:statusBarColor">@color/calc_bg</item>
+        <item name="android:navigationBarColor">@color/calc_bg</item>
+    </style>
+
+    <style name="Theme.WomenShield.FullScreen" parent="Theme.WomenShield">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/ws_black</item>
+        <item name="android:navigationBarColor">@color/ws_black</item>
+    </style>
+
+    <style name="Theme.WomenShield.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#E6396E</item>
+        <item name="colorOnPrimary">@color/ws_white</item>
+        <item name="colorSecondary">#7C4DFF</item>
+        <item name="colorOnSecondary">@color/ws_white</item>
+        <item name="android:windowBackground">#FFF7FB</item>
+        <item name="android:statusBarColor">#FFF7FB</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="WsCardStyle" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/ws_surface_card</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/ws_stroke_subtle</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="WsBottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">#F7D8EA</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+</resources>

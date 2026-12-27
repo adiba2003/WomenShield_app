@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Place Title (e.g., Dark Alley)">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPinTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:hint="Safety Details">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPinDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <RadioGroup
+        android:id="@+id/rgPinCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp">
+        <RadioButton android:id="@+id/rbUnsafe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Unsafe / Poorly Lit Zone" />
+        <RadioButton android:id="@+id/rbSafe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verified Safe Zone" />
+        <RadioButton android:id="@+id/rbPolice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Police Station / Box" />
+        <RadioButton android:id="@+id/rbHospital" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24/7 Hospital" />
+        <RadioButton android:id="@+id/rbPharmacy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24/7 Pharmacy" />
+    </RadioGroup>
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WomenShield</string>
+    <string name="stealth_app_name">Calculator</string>
+    <string name="tile_sos_label">Shield SOS</string>
+    <string name="widget_sos_label">WomenShield SOS</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Shield</string>
+    <string name="nav_map">Safe Map</string>
+    <string name="nav_contacts">Guardians</string>
+    <string name="nav_vault">Vault</string>
+
+    <!-- Home -->
+    <string name="status_standby">PROTECTED • STANDBY</string>
+    <string name="status_sos_active">SOS ACTIVE • LIVE</string>
+    <string name="status_duress_active">PROTECTED • STANDBY</string>
+    <string name="sos_button_label">SOS</string>
+    <string name="sos_button_sub">HOLD 1s OR TAP</string>
+    <string name="action_walk_with_me">Walk With Me</string>
+    <string name="action_walk_sub">Smart ETA timer</string>
+    <string name="action_fake_call">Fake Call</string>
+    <string name="action_fake_call_sub">Instant escape</string>
+    <string name="action_disguise">Stealth Mode</string>
+    <string name="action_disguise_sub">Calculator hide</string>
+    <string name="action_live_tracker">Guardian View</string>
+    <string name="action_live_tracker_sub">Live feed demo</string>
+    <string name="emergency_999">Call 999</string>
+    <string name="share_live_link">Share Live Link</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_sos_name">Active SOS Protection</string>
+    <string name="channel_sos_desc">Real-time GPS tracking and emergency evidence recording</string>
+    <string name="channel_guard_name">Standby Safety Monitor</string>
+    <string name="channel_guard_desc">Shake and low-battery Last Breath beacon monitor</string>
+
+    <!-- Default PIN hint for users (configurable inside Vault & More) -->
+    <string name="default_pin_note">Default Real Cancel PIN: 1234 • Duress Fake-Cancel PIN: 9999 • Calculator Unlock: 911=</string>
+</resources>

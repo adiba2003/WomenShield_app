@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+    <!-- Soft outer glow circles -->
+    <path
+        android:fillColor="#22E6396E"
+        android:pathData="M90,10 C134,10 170,46 170,90 C170,134 134,170 90,170 C46,170 10,134 10,90 C10,46 46,10 90,10 Z" />
+    <path
+        android:fillColor="#307C4DFF"
+        android:pathData="M90,26 C125,26 154,55 154,90 C154,125 125,154 90,154 C55,154 26,125 26,90 C26,55 55,26 90,26 Z" />
+    <!-- Protective Shield Body -->
+    <path
+        android:fillColor="#E6396E"
+        android:pathData="M90,36 L132,52 L132,92 C132,120 113,139 90,148 C67,139 48,120 48,92 L48,52 Z" />
+    <path
+        android:fillColor="#FF6B8A"
+        android:pathData="M90,44 L124,57 L124,91 C124,114 109,130 90,138 L90,44 Z" />
+    <!-- Empowered Figure Inside Shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,62 C97,62 103,68 103,75 C103,82 97,88 90,88 C83,88 77,82 77,75 C77,68 83,62 90,62 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,94 C105,94 114,104 114,114 L66,114 C66,104 75,94 90,94 Z" />
+    <!-- Small Heart Sparkle -->
+    <path
+        android:fillColor="#FFE066"
+        android:pathData="M138,44 L141,51 L148,54 L141,57 L138,64 L135,57 L128,54 L135,51 Z" />
+    <path
+        android:fillColor="#14B8A6"
+        android:pathData="M40,60 L42,65 L47,67 L42,69 L40,74 L38,69 L33,67 L38,65 Z" />
+</vector>

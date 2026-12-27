@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Dark Obsidian-Plum Palette -->
+    <color name="ws_bg_primary">#0E0C17</color>
+    <color name="ws_bg_secondary">#161326</color>
+    <color name="ws_surface_card">#1D1831</color>
+    <color name="ws_surface_elevated">#26203E</color>
+    <color name="ws_stroke_subtle">#322B4F</color>
+
+    <!-- Brand & Emergency Accents -->
+    <color name="ws_crimson">#E63956</color>
+    <color name="ws_crimson_dark">#B8223C</color>
+    <color name="ws_crimson_soft">#33E63956</color>
+    <color name="ws_coral">#FF6B81</color>
+    <color name="ws_violet">#7C5CFF</color>
+    <color name="ws_violet_soft">#2E7C5CFF</color>
+
+    <!-- Status Semantics -->
+    <color name="ws_safe_teal">#14B8A6</color>
+    <color name="ws_safe_teal_soft">#2914B8A6</color>
+    <color name="ws_warning_amber">#F59E0B</color>
+    <color name="ws_warning_amber_soft">#29F59E0B</color>
+    <color name="ws_danger_red">#EF4444</color>
+    <color name="ws_info_blue">#38BDF8</color>
+
+    <!-- Typography -->
+    <color name="ws_text_primary">#F8F6FF</color>
+    <color name="ws_text_secondary">#B4AEC9</color>
+    <color name="ws_text_muted">#7A7394</color>
+
+    <!-- Utility -->
+    <color name="ws_white">#FFFFFF</color>
+    <color name="ws_black">#000000</color>
+    <color name="ws_transparent">#00000000</color>
+
+    <!-- Stealth Calculator Palette -->
+    <color name="calc_bg">#111114</color>
+    <color name="calc_btn_num">#202026</color>
+    <color name="calc_btn_op">#2D2D36</color>
+    <color name="calc_btn_eq">#1F9D8F</color>
+</resources>

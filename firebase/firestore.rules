@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /safety_pins/{pinId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.category in ['UNSAFE', 'SAFE', 'POLICE', 'HOSPITAL', 'PHARMACY'];
+      allow update: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /evidence/{docId} {
+      allow read, create: if request.auth != null
+                          && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}

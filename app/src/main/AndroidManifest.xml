@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Location & Real-Time Tracking -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Foreground Services (Android 14+ typed permissions) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Emergency Communication -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Network & Map Tiles -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Alerts, Haptics & Lock Screen -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Optional Hardware Features -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+
+    <application
+        android:name=".WomenShieldApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WomenShield"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="35">
+
+        <!-- Default Launcher Activity Alias -> Opens Welcome ("GET STARTED") page first! -->
+        <activity
+            android:name=".ui.welcome.WelcomeActivity"
+            android:exported="true"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity-alias
+            android:name=".LauncherDefaultAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher"
+            android:targetActivity=".ui.welcome.WelcomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".ui.auth.AuthActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.WomenShield.Light"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.laws.WomenLawsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity
+            android:name=".ui.helplines.HelplinesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity
+            android:name=".ui.defense.SelfDefenseActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity
+            android:name=".ui.sms.SmsAlertActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity
+            android:name=".ui.nearby.NearbyHelpActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light" />
+
+        <activity
+            android:name=".ui.report.IncidentReportActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield.Light"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Stealth / Camouflage Calculator Launcher -->
+        <activity
+            android:name=".ui.stealth.CalculatorDisguiseActivity"
+            android:exported="true"
+            android:theme="@style/Theme.WomenShield.Stealth" />
+
+        <activity-alias
+            android:name=".LauncherCalculatorAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_calculator_logo"
+            android:label="@string/stealth_app_name"
+            android:roundIcon="@drawable/ic_calculator_logo"
+            android:targetActivity=".ui.stealth.CalculatorDisguiseActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Active SOS Emergency Screen -->
+        <activity
+            android:name=".ui.sos.SosActiveActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.WomenShield" />
+
+        <!-- Fake Incoming Call Escape Screen -->
+        <activity
+            android:name=".ui.fakecall.FakeCallActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.WomenShield.FullScreen" />
+
+        <!-- Smart Walk-With-Me Check-In Timer -->
+        <activity
+            android:name=".ui.walk.WalkWithMeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield" />
+
+        <!-- Guardian Real-Time Live Tracking View -->
+        <activity
+            android:name=".ui.tracker.GuardianLiveTrackerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WomenShield" />
+
+        <!-- Core Real-Time Foreground Service (GPS + Audio Evidence + Shake + Battery) -->
+        <service
+            android:name=".service.ShieldForegroundService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location|microphone" />
+
+        <!-- Quick Settings 1-Tap SOS Tile -->
+        <service
+            android:name=".service.SosTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_shield_sos"
+            android:label="@string/tile_sos_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Low-Battery "Last Breath" Beacon & Boot Receiver -->
+        <receiver
+            android:name=".receiver.ShieldSystemReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_LOW" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Home Screen 1-Tap SOS Widget -->
+        <receiver
+            android:name=".widget.SosWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_sos_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.womenshield.app.ACTION_WIDGET_SOS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sos_widget_info" />
+        </receiver>
+
+        <!-- FileProvider for Sharing Tamper-Proof Evidence -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
