@@ -3,216 +3,588 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>W-Shield (WomenShield) — Real-Time Android Safety App</title>
+  <title>W-Shield — Real-Time Women's Safety App</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    :root {
-      --bg: #fff6fb;
-      --card: #ffffff;
-      --ink: #2e1b42;
-      --muted: #6b5a7a;
-      --rose: #e6396e;
-      --violet: #7c4dff;
-      --teal: #0d7e8c;
-      --border: #f1dce8;
+    :root{
+      --bg:#fff6fb; --lav:#f7f5ff; --ink:#2e1b42; --muted:#6b5a7a;
+      --rose:#e6396e; --violet:#7c4dff; --teal:#0d7e8c; --mint:#eafbf2; --border:#f1dce8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #fff8ee 0%, #fce8f2 35%, #f4eeff 100%);
-      color: var(--ink);
-      line-height: 1.6;
-      min-height: 100vh;
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#2a1638 0%,#4f1d4c 45%,#1b2d4f 100%);
+      display:flex;align-items:center;justify-content:center;gap:36px;padding:20px;flex-wrap:wrap;
     }
-    .hero {
-      background: linear-gradient(135deg, #ff9e6d 0%, #ff6b8a 48%, #7c4dff 100%);
-      color: #fff;
-      padding: 64px 20px 72px;
-      text-align: center;
-      border-bottom-left-radius: 36px;
-      border-bottom-right-radius: 36px;
-      box-shadow: 0 18px 40px rgba(124, 77, 255, 0.22);
+    .side-info{max-width:340px;color:#fff;}
+    .side-info .pill-top{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px;}
+    .side-info h1{font-size:2.1rem;line-height:1.15;margin-bottom:10px;}
+    .side-info p{opacity:.88;font-size:.95rem;margin-bottom:18px;line-height:1.55;}
+    .dl-btn{display:inline-block;background:linear-gradient(90deg,#e6396e,#7c4dff);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;font-size:14px;box-shadow:0 10px 26px rgba(230,57,110,.35);margin-bottom:10px;}
+    .src-link{display:block;color:#ffd6e5;font-size:13px;text-decoration:none;margin-top:6px;font-weight:600;}
+    .codes{margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.7;}
+    .codes code{background:rgba(255,255,255,.2);padding:2px 6px;border-radius:6px;font-weight:700;}
+
+    /* Phone Frame */
+    .phone{
+      width:390px;height:780px;background:var(--bg);border-radius:42px;
+      border:10px solid #16131c;box-shadow:0 30px 70px rgba(0,0,0,.55);
+      overflow:hidden;display:flex;flex-direction:column;position:relative;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.22);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
-    .tagline { font-size: 1.25rem; font-style: italic; opacity: 0.95; margin: 8px 0 16px; }
-    .hero p { max-width: 680px; margin: 0 auto 28px; opacity: 0.95; font-size: 1.02rem; }
-    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 999px;
-      text-decoration: none; font-weight: 700; font-size: 15px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: #fff; color: var(--rose);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
-    }
-    .btn-outline {
-      background: rgba(255,255,255,0.18); color: #fff;
-      border: 2px solid rgba(255,255,255,0.7);
-    }
-    .container { max-width: 1080px; margin: 0 auto; padding: 44px 20px; }
-    .section-title {
-      text-align: center; font-size: 1.75rem; font-weight: 800;
-      color: var(--ink); margin-bottom: 8px;
-    }
-    .section-sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(74, 29, 110, 0.06);
-    }
-    .card .icon { font-size: 28px; margin-bottom: 10px; }
-    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #3a224f; }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-    .pill {
-      background: #eafbf2; color: #115e42;
-      border: 1px solid #a7e8c5; padding: 10px 18px;
-      border-radius: 999px; font-weight: 700; font-size: 14px;
-    }
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .video-frame {
-      width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; margin-top: 10px;
-    }
-    .pins-box {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 22px; padding: 24px; text-align: center;
-      margin-top: 28px;
-    }
-    code {
-      background: #f5ecff; color: #5b2a86;
-      padding: 3px 8px; border-radius: 8px; font-weight: 700;
-    }
-    footer {
-      text-align: center; padding: 34px 20px; color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--rose); text-decoration: none; font-weight: 600; }
+    .notch{height:24px;background:#16131c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600;flex-shrink:0;}
+    .screen{flex:1;display:none;flex-direction:column;overflow-y:auto;background:var(--bg);}
+    .screen.active{display:flex;}
+
+    /* Welcome Screen */
+    .welcome{background:linear-gradient(180deg,#fff8ee 0%,#fce8f2 50%,#eae6ff 100%);padding:36px 26px;text-align:center;justify-content:space-between;align-items:center;}
+    .brand{color:#4a1d6e;font-size:34px;font-weight:800;}
+    .hero-svg{width:170px;height:170px;margin:10px auto;}
+    .tagline{color:#5b2a86;font-size:22px;font-weight:700;font-style:italic;}
+    .btn-grad{width:100%;border:0;border-radius:999px;padding:15px;background:linear-gradient(90deg,#e6396e,#7c4dff);color:#fff;font-size:15px;font-weight:800;letter-spacing:.04em;cursor:pointer;}
+    .btn-teal{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(90deg,#0d7e8c,#12a4a8);color:#fff;font-weight:800;cursor:pointer;font-size:14px;}
+    .btn-red{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(90deg,#be123c,#f43f5e);color:#fff;font-weight:800;cursor:pointer;font-size:14px;}
+    .link-btn{background:none;border:0;color:#5b2a86;font-weight:700;font-size:13px;cursor:pointer;padding:8px;}
+
+    /* Auth */
+    .auth{background:linear-gradient(180deg,#1e88e5 0%,#3f8ee8 45%,#6c5ce7 100%);padding:26px 20px;align-items:center;}
+    .auth h2{color:#fff;font-size:28px;margin-top:10px;}
+    .auth .sub{color:#e6eeff;font-size:13px;margin-bottom:20px;}
+    .auth-card{width:100%;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.18);}
+    .field{width:100%;padding:12px 13px;border:1.5px solid #e2d8ee;border-radius:12px;margin-bottom:10px;font-size:14px;outline:none;}
+    .field:focus{border-color:#7c4dff;}
+
+    /* Headers */
+    .hdr{background:linear-gradient(135deg,#ff9e6d 0%,#ff6b8a 48%,#7c4dff 100%);color:#fff;padding:16px 16px 20px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;flex-shrink:0;}
+    .hdr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+    .hdr h2{font-size:23px;font-weight:800;}
+    .hdr-sub{font-size:12px;opacity:.92;}
+    .hdr-btn{background:rgba(255,255,255,.24);border:0;color:#fff;border-radius:12px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .score-strip{margin-top:12px;background:rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+
+    /* Panic & Grid */
+    .panic-wrap{text-align:center;padding:14px 16px 8px;}
+    .panic-btn{border:3px solid rgba(255,255,255,.55);background:linear-gradient(135deg,#e6396e,#6a1bff);color:#fff;font-size:18px;font-weight:800;letter-spacing:.08em;padding:16px 40px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 8px rgba(230,57,110,.18);animation:pulse 1.6s infinite;}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(230,57,110,.18);}50%{box-shadow:0 0 0 14px rgba(124,77,255,.1);}}
+    .grid-sec{padding:10px 14px 16px;}
+    .grid-lbl{font-size:14px;font-weight:800;color:#3a224f;margin:8px 4px 8px;}
+    .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .tile{background:#fff;border:1px solid #f1e6f3;border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(74,29,110,.06);transition:transform .1s;}
+    .tile:active{transform:scale(.96);}
+    .tile .ic{font-size:24px;margin-bottom:4px;}
+    .tile .tt{font-size:12px;font-weight:800;color:#2e1b42;}
+    .tile .st{font-size:10px;color:#7d6a8a;}
+
+    /* Cards & Lists */
+    .pad{padding:14px;}
+    .card{background:#fff;border:1px solid #f1dce8;border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:0 2px 8px rgba(74,29,110,.05);}
+    .helpline{background:var(--mint);border:1.5px solid #a7e8c5;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#115e42;}
+    .bottom-nav{height:60px;background:#fff;border-top:1px solid #efe4f5;display:flex;flex-shrink:0;}
+    .bnav-item{flex:1;border:0;background:none;color:#6b5a7a;font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+    .bnav-item.active{color:var(--rose);}
+    .bnav-item span{font-size:18px;}
+    .back-bar{display:flex;align-items:center;gap:8px;}
+    .toast{position:absolute;bottom:70px;left:18px;right:18px;background:#2e1b42;color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;text-align:center;display:none;z-index:50;}
+    .sos-screen{background:linear-gradient(180deg,#e11d48 0%,#9f1239 55%,#4c0519 100%);color:#fff;padding:24px;text-align:center;justify-content:space-between;}
+    .calc-screen{background:#111114;color:#fff;padding:16px;justify-content:flex-end;}
+    .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+    .cbtn{height:58px;border:0;border-radius:14px;font-size:20px;font-weight:700;color:#fff;background:#202026;cursor:pointer;}
+    .cbtn.op{background:#2d2d36;color:#14b8a6;}
+    .cbtn.eq{background:#1f9d8f;}
+    .call-screen{background:#090d16;color:#fff;padding:40px 24px;text-align:center;justify-content:space-between;align-items:center;}
+    #liveMap{height:480px;width:100%;}
+    .vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:6px;}
+    .row2{display:flex;gap:8px;}
+    @media(max-width:820px){.side-info{text-align:center;}}
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="badge">Pure Java • Android XML • Real-Time Multi-User</div>
+  <div class="side-info">
+    <div class="pill-top">Pure Java • Android XML • Live Preview</div>
     <h1>W-Shield (WomenShield)</h1>
-    <div class="tagline">Living Without Fear</div>
-    <p>
-      A real-time personal safety Android app with multi-user isolated accounts, live GPS tracking,
-      offline SMS fallback, Dual-PIN Duress Fake-Cancel, Calculator Stealth Mode, SHA-256 audio evidence vault,
-      women's legal rights, national helplines, and self-defense video training.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/adiba2003/WomenShield_app/releases/latest">
-        ⬇ Download Latest APK
-      </a>
-      <a class="btn btn-outline" href="https://github.com/adiba2003/WomenShield_app">
-        View Source on GitHub →
-      </a>
+    <p>Try the exact W-Shield app flow right here — register separate accounts, trigger SOS, test Dual-PIN Duress, Loud Siren, Stealth Calculator, Fake Call, 2 Self-Defense Videos, Helplines &amp; Safe Map.</p>
+    <a class="dl-btn" href="https://github.com/adiba2003/WomenShield_app/releases/latest">⬇ Download Real Android APK</a>
+    <a class="src-link" href="https://github.com/adiba2003/WomenShield_app">View Java + XML Source on GitHub →</a>
+    <div class="codes">
+      <strong>Per-Account Default Codes:</strong><br/>
+      Real Cancel PIN: <code>1234</code><br/>
+      Duress Fake-Cancel PIN: <code>9999</code><br/>
+      Calculator Unlock Code: <code>911=</code>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <h2 class="section-title">Key Real-Time &amp; Unique Features</h2>
-    <p class="section-sub">Engineered for rapid emergency action with zero demo mode and per-user data isolation.</p>
+  <div class="phone">
+    <div class="notch">W-Shield • Real-Time Safety</div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🚨</div>
-        <h3>PANIC • Live SOS &amp; SMS</h3>
-        <p>Streams live GPS coordinates, speed, accuracy, and battery telemetry with offline SMS fallback to trusted guardians.</p>
+    <!-- 1. WELCOME -->
+    <div id="scrWelcome" class="screen welcome active">
+      <div>
+        <div class="brand">W-Shield</div>
+        <div style="font-size:12px;color:#7a5299;">WomenShield • Real-Time Safety</div>
       </div>
-      <div class="card">
-        <div class="icon">🕵️</div>
-        <h3>Dual-PIN Duress Mode</h3>
-        <p>Real PIN cancels SOS; Duress PIN looks cancelled on screen while silently continuing GPS &amp; audio recording.</p>
+      <div>
+        <svg class="hero-svg" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="80" fill="rgba(230,57,110,.13)"/>
+          <circle cx="90" cy="90" r="64" fill="rgba(124,77,255,.18)"/>
+          <path d="M90 34 L132 50 L132 92 C132 120 113 139 90 148 C67 139 48 120 48 92 L48 50 Z" fill="#e6396e"/>
+          <path d="M90 42 L124 55 L124 91 C124 114 109 130 90 138 Z" fill="#ff6b8a"/>
+          <circle cx="90" cy="75" r="13" fill="#fff"/>
+          <path d="M90 94 C105 94 114 104 114 114 L66 114 C66 104 75 94 90 94 Z" fill="#fff"/>
+        </svg>
+        <div class="tagline">Living Without Fear</div>
+        <p style="font-size:13px;color:#6b5a7a;margin-top:8px;">One-tap SOS, live GPS, offline SMS, loud siren, stealth mode &amp; legal empowerment.</p>
       </div>
-      <div class="card">
-        <div class="icon">🧮</div>
-        <h3>Calculator Stealth Hide</h3>
-        <p>Camouflages launcher icon as a working Calculator. Enter <code>911=</code> to unlock; long-press <code>=</code> for silent SOS.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔒</div>
-        <h3>Strict Multi-User Accounts</h3>
-        <p>Every user's contacts, PINs, evidence, reports, and SOS logs are isolated inside Room DB v4 + namespaced prefs.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🎙️</div>
-        <h3>SHA-256 Evidence Vault</h3>
-        <p>Records 20-second ambient audio chunks sealed with tamper-proof SHA-256 hashes, timestamps, and GPS coordinates.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔊</div>
-        <h3>Loud Siren &amp; Fake Call</h3>
-        <p>1-tap alternating high-volume emergency siren + realistic full-screen incoming fake call to escape risky situations.</p>
-      </div>
-      <div class="card">
-        <div class="icon">⏱️</div>
-        <h3>Walk With Me ETA Timer</h3>
-        <p>Smart check-in countdown that automatically fires SOS if you don't confirm safe arrival with your PIN.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📍</div>
-        <h3>Safe Map &amp; Haversine Help</h3>
-        <p>Free OpenStreetMap radar with anonymous incident reports and nearest police, hospitals &amp; pharmacies by Haversine formula.</p>
+      <div style="width:100%;">
+        <button class="btn-grad" onclick="openAuth(true)">GET STARTED</button>
+        <button class="link-btn" onclick="openAuth(false)">Already have an account? Login →</button>
       </div>
     </div>
 
-    <h2 class="section-title" style="margin-top:46px;">Bangladesh National Helplines</h2>
-    <div class="pill-row">
-      <div class="pill">109 • Women In Distress</div>
-      <div class="pill">10921 • Domestic Abuse</div>
-      <div class="pill">999 • Police Emergency</div>
-      <div class="pill">1098 • Student / Child</div>
-      <div class="pill">199 • Ambulance</div>
-      <div class="pill">16430 • National Legal Aid</div>
-    </div>
-
-    <h2 class="section-title" style="margin-top:46px;">Included Self-Defense Training Videos</h2>
-    <p class="section-sub">Embedded directly inside the app's Self-Defense Guide screen.</p>
-    <div class="video-grid">
-      <div class="card">
-        <h3>Video 1 • Beginner Basics</h3>
-        <iframe class="video-frame" src="https://www.youtube.com/embed/oGI7Wj9ATVc" allowfullscreen></iframe>
-      </div>
-      <div class="card">
-        <h3>Video 2 • 3 Life-Saving Techniques</h3>
-        <iframe class="video-frame" src="https://www.youtube.com/embed/3chuY_ejPL8" allowfullscreen></iframe>
+    <!-- 2. AUTH -->
+    <div id="scrAuth" class="screen auth">
+      <h2 id="authTitle">Sign up</h2>
+      <div class="sub" id="authSub">Create your protected W-Shield profile</div>
+      <div class="auth-card">
+        <input id="inUser" class="field" placeholder="Username" />
+        <input id="inEmail" class="field" type="email" placeholder="Email" />
+        <input id="inPass" class="field" type="password" placeholder="Password (min 4 chars)" />
+        <input id="inPass2" class="field" type="password" placeholder="Re-Password" />
+        <button id="authSubmit" class="btn-grad" onclick="submitAuth()">REGISTER</button>
+        <div style="text-align:center;margin-top:10px;">
+          <button id="authToggle" class="link-btn" onclick="toggleAuth()">Already registered? Tap to Login</button>
+        </div>
       </div>
     </div>
 
-    <div class="pins-box">
-      <h3 style="margin-bottom:8px;">Default Security Codes (Editable per Account inside Vault)</h3>
-      <p>
-        Real Cancel PIN: <code>1234</code> &nbsp;|&nbsp;
-        Duress Fake-Cancel PIN: <code>9999</code> &nbsp;|&nbsp;
-        Calculator Unlock: <code>911=</code>
-      </p>
-    </div>
-  </main>
+    <!-- 3. HOME -->
+    <div id="scrHome" class="screen">
+      <div class="hdr">
+        <div class="hdr-row">
+          <div>
+            <h2>W-Shield</h2>
+            <div class="hdr-sub" id="homeGreeting">Hello, User</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="statusPill" style="background:rgba(255,255,255,.22);padding:5px 8px;border-radius:99px;font-size:9px;font-weight:800;">STANDBY</span>
+            <button class="hdr-btn" onclick="signOut()" title="Sign Out">Sign Out</button>
+          </div>
+        </div>
+        <div class="score-strip">
+          <div>
+            <strong id="areaScore">Area Safety Score: 86/100</strong><br/>
+            <span id="homeMeta" style="font-size:10px;opacity:.92;">GPS ready • 0 Guardians</span>
+          </div>
+          <button class="hdr-btn" style="background:#e63956;border-radius:99px;" onclick="toggleSiren()">🔔</button>
+        </div>
+      </div>
 
-  <footer>
-    Built by <strong>Syeda Adiba Noshin &amp; Team</strong> — CSE 318: System Analysis and Design Lab,
-    Bangladesh University of Business and Technology (BUBT).<br />
-    <a href="https://github.com/adiba2003/WomenShield_app">GitHub Repository</a> •
-    <a href="https://github.com/adiba2003/WomenShield_app/releases/latest">Latest APK Release</a>
-  </footer>
+      <div class="panic-wrap">
+        <button class="panic-btn" onclick="startSos('PANIC_BUTTON')">PANIC • SOS</button>
+        <div style="font-size:11px;color:#7d6a8a;margin-top:8px;">Real-time isolated account • All data saved to your profile</div>
+      </div>
+
+      <div class="grid-sec">
+        <div class="grid-lbl">Quick Safety Actions</div>
+        <div class="tile-grid">
+          <div class="tile" onclick="showTab('scrContacts')"><div class="ic">👥</div><div class="tt">CONTACT</div><div class="st">Trusted Guardians</div></div>
+          <div class="tile" onclick="showScreen('scrSms')"><div class="ic">💬</div><div class="tt">SMS ALERT</div><div class="st">Start / Stop SOS</div></div>
+          <div class="tile" onclick="showScreen('scrLaws')"><div class="ic">⚖️</div><div class="tt">WOMEN LAWS</div><div class="st">Legal Rights Guide</div></div>
+          <div class="tile" onclick="showScreen('scrDefense')"><div class="ic">🥋</div><div class="tt">SELF DEFENSE</div><div class="st">2 Videos &amp; Moves</div></div>
+          <div class="tile" onclick="showScreen('scrHelplines')"><div class="ic">📞</div><div class="tt">HELPLINES</div><div class="st">109 • 999 • 1098</div></div>
+          <div class="tile" onclick="openNearby('POLICE')"><div class="ic">🏥</div><div class="tt">NEARBY HELP</div><div class="st">Police &amp; Hospital</div></div>
+        </div>
+        <div class="grid-lbl">Smart &amp; Stealth Tools</div>
+        <div class="tile-grid">
+          <div class="tile" onclick="toggleSiren()"><div class="ic">🚨</div><div class="tt" id="sirenLbl">LOUD SIREN</div></div>
+          <div class="tile" onclick="showScreen('scrReport')"><div class="ic">📝</div><div class="tt">REPORT INCIDENT</div></div>
+          <div class="tile" onclick="showScreen('scrWalk')"><div class="ic">🚶‍♀️</div><div class="tt">WALK WITH ME</div></div>
+          <div class="tile" onclick="startFakeCall()"><div class="ic">📲</div><div class="tt">FAKE CALL</div></div>
+          <div class="tile" onclick="openCalc()"><div class="ic">🧮</div><div class="tt">STEALTH HIDE</div></div>
+          <div class="tile" onclick="showScreen('scrGuardian')"><div class="ic">📡</div><div class="tt">GUARDIAN VIEW</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CONTACTS -->
+    <div id="scrContacts" class="screen">
+      <div class="hdr"><h2>Trusted Guardians</h2><div class="hdr-sub">Saved privately to your account</div></div>
+      <div class="pad">
+        <div class="card">
+          <input id="cName" class="field" placeholder="Guardian Name" />
+          <input id="cPhone" class="field" placeholder="Phone Number" />
+          <input id="cRel" class="field" placeholder="Relationship (Mother, Sister...)" />
+          <button class="btn-grad" onclick="addContact()">+ Add Guardian</button>
+        </div>
+        <div id="contactList"></div>
+      </div>
+    </div>
+
+    <!-- 5. MAP -->
+    <div id="scrMap" class="screen">
+      <div class="hdr"><h2>Safe Map Radar</h2><div class="hdr-sub">OpenStreetMap community pins</div></div>
+      <div id="liveMap"></div>
+      <div class="pad"><div class="card" id="mapInfo">Showing nearby police stations, hospitals &amp; reported zones.</div></div>
+    </div>
+
+    <!-- 6. VAULT -->
+    <div id="scrVault" class="screen">
+      <div class="hdr">
+        <h2>Vault &amp; Controls</h2>
+        <div class="hdr-sub" id="vaultAccInfo">Account: -</div>
+      </div>
+      <div class="pad">
+        <div class="card">
+          <strong style="color:#e6396e;font-size:12px;">Your Private Dual-PIN Codes</strong>
+          <input id="setRealPin" class="field" style="margin-top:8px;" placeholder="Real Cancel PIN (default 1234)" />
+          <input id="setDuressPin" class="field" placeholder="Duress Fake-Cancel PIN (default 9999)" />
+          <button class="btn-teal" onclick="savePins()">Save My PINs</button>
+        </div>
+        <div class="grid-lbl">My SOS Sessions</div>
+        <div id="sessionList"></div>
+        <button class="btn-red" style="margin-top:12px;" onclick="signOut()">SIGN OUT</button>
+      </div>
+    </div>
+
+    <!-- 7. SMS ALERT -->
+    <div id="scrSms" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>SMS Alert Center</h2></div></div>
+      <div class="pad" style="text-align:center;">
+        <h2 style="margin:20px 0 6px;">Send SOS in Emergency</h2>
+        <p id="smsStatus" style="font-size:13px;color:var(--muted);margin-bottom:20px;">Status: Standby</p>
+        <button class="btn-teal" onclick="startSos('SMS_ALERT')" style="margin-bottom:10px;">START SMS ALERTS</button>
+        <button class="btn-red" onclick="stopSosDirect()" style="margin-bottom:22px;">STOP SMS ALERTS</button>
+        <h3 style="margin-bottom:10px;">Helpline Numbers</h3>
+        <button class="btn-grad" onclick="showScreen('scrHelplines')">HELPLINES</button>
+      </div>
+    </div>
+
+    <!-- 8. WOMEN LAWS -->
+    <div id="scrLaws" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>Basic Laws for Women</h2></div></div>
+      <div class="pad">
+        <a class="helpline" href="tel:16430"><strong>Govt Legal Aid Helpline</strong><span>16430</span></a>
+        <div class="card"><strong>1. Dowry Prohibition Act (1980)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Makes giving or taking dowry a punishable offense to protect women from harassment and violence.</p></div>
+        <div class="card"><strong>2. Prevention of Women &amp; Children Repression Act (2000)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Strict penalties for harassment, assault, abduction, acid violence, and trafficking with speedy tribunals.</p></div>
+        <div class="card"><strong>3. Maternity Benefit Act (1939)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Guarantees paid maternity leave and protects working women's employment rights.</p></div>
+        <div class="card"><strong>4. Child Marriage Restraint Act (2017)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Prohibits marriage under 21 (boys) and 18 (girls) to protect education and health.</p></div>
+        <div class="card"><strong>5. Domestic Violence Act (2010)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Protection orders, safe shelter, and support against physical, emotional, or economic abuse.</p></div>
+      </div>
+    </div>
+
+    <!-- 9. SELF DEFENSE (2 REAL VIDEOS!) -->
+    <div id="scrDefense" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>Self-Defense Guide</h2></div></div>
+      <div class="pad">
+        <div class="card">
+          <div style="font-size:10px;font-weight:800;color:#e6396e;">VIDEO 1 • BEGINNER BASICS</div>
+          <strong>Women's Self-Defense Tips for Beginners</strong>
+          <iframe class="vid" src="https://www.youtube.com/embed/oGI7Wj9ATVc" allowfullscreen></iframe>
+        </div>
+        <div class="card">
+          <div style="font-size:10px;font-weight:800;color:#7c4dff;">VIDEO 2 • ESCAPE BASICS</div>
+          <strong>3 Life-Saving Self-Defense Techniques</strong>
+          <iframe class="vid" src="https://www.youtube.com/embed/3chuY_ejPL8" allowfullscreen></iframe>
+        </div>
+        <div class="card"><strong>1. Wrist Grab Release</strong><p style="font-size:12px;color:var(--muted);">Rotate toward the attacker's thumb (weakest side) and pull sharply back.</p></div>
+        <div class="card"><strong>2. Palm Heel Strike</strong><p style="font-size:12px;color:var(--muted);">Drive the base of your palm upward toward chin/nose, then sprint to safety.</p></div>
+      </div>
+    </div>
+
+    <!-- 10. HELPLINES -->
+    <div id="scrHelplines" class="screen">
+      <div class="hdr" style="background:linear-gradient(90deg,#0d7e8c,#12a4a8);"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>National Helplines</h2></div></div>
+      <div class="pad">
+        <a class="helpline" href="tel:109"><strong>Women In Distress</strong><span>109 📞</span></a>
+        <a class="helpline" href="tel:10921"><strong>Domestic Abuse</strong><span>10921 📞</span></a>
+        <a class="helpline" href="tel:999"><strong>Police Emergency</strong><span>999 📞</span></a>
+        <a class="helpline" href="tel:1098"><strong>Student / Child Helpline</strong><span>1098 📞</span></a>
+        <a class="helpline" href="tel:199"><strong>Ambulance Service</strong><span>199 📞</span></a>
+        <a class="helpline" href="tel:16430"><strong>Legal Aid Helpline</strong><span>16430 📞</span></a>
+      </div>
+    </div>
+
+    <!-- 11. NEARBY HELP -->
+    <div id="scrNearby" class="screen">
+      <div class="hdr" style="background:linear-gradient(90deg,#0d7e8c,#12a4a8);"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>Nearby Help (Haversine)</h2></div></div>
+      <div class="pad">
+        <div class="row2" style="margin-bottom:12px;">
+          <button class="btn-teal" onclick="openNearby('POLICE')">Police</button>
+          <button class="btn-teal" onclick="openNearby('HOSPITAL')">Hospitals</button>
+          <button class="btn-teal" onclick="openNearby('PHARMACY')">Pharmacy</button>
+        </div>
+        <div id="nearbyList"></div>
+      </div>
+    </div>
+
+    <!-- 12. REPORT INCIDENT -->
+    <div id="scrReport" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>Report Incident</h2></div></div>
+      <div class="pad">
+        <div class="card">
+          <select id="repCat" class="field">
+            <option>HARASSMENT</option>
+            <option>POOR_LIGHTING</option>
+            <option>STALKING</option>
+            <option>UNSAFE_TRANSPORT</option>
+          </select>
+          <textarea id="repDesc" class="field" rows="3" placeholder="Describe incident..."></textarea>
+          <label style="font-size:12px;display:flex;gap:6px;margin-bottom:10px;"><input id="repAnon" type="checkbox" checked /> Submit anonymously</label>
+          <button class="btn-grad" onclick="submitReport()">SUBMIT REPORT</button>
+        </div>
+        <div id="reportList"></div>
+      </div>
+    </div>
+
+    <!-- 13. WALK WITH ME -->
+    <div id="scrWalk" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><h2>Walk With Me Timer</h2></div></div>
+      <div class="pad" style="text-align:center;">
+        <div class="card">
+          <input id="walkDest" class="field" value="Home" placeholder="Destination" />
+          <input id="walkMins" class="field" type="number" value="15" min="1" max="120" />
+          <button class="btn-grad" onclick="startWalk()">Start Trip Timer</button>
+        </div>
+        <div class="card" id="walkBox" style="display:none;">
+          <div style="font-size:40px;font-weight:800;color:#e6396e;" id="walkClock">15:00</div>
+          <button class="btn-teal" style="margin-top:10px;" onclick="stopWalk()">I'm Safe (Cancel)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. SOS ACTIVE -->
+    <div id="scrSos" class="screen sos-screen">
+      <div>
+        <div style="font-size:11px;font-weight:800;background:rgba(255,255,255,.2);display:inline-block;padding:6px 14px;border-radius:99px;">● LIVE EMERGENCY BROADCAST</div>
+        <div id="sosTimer" style="font-size:52px;font-weight:800;margin-top:18px;">00:00</div>
+        <div style="font-size:13px;opacity:.9;">Guardians alerted • Recording evidence</div>
+      </div>
+      <div style="background:rgba(0,0,0,.22);padding:16px;border-radius:18px;font-size:13px;line-height:1.8;">
+        <div id="sosCoords">GPS: Waiting...</div>
+        <div>Enter Real PIN (<code>1234</code>) or Duress PIN (<code>9999</code>)</div>
+      </div>
+      <div>
+        <input id="stopPin" class="field" type="password" placeholder="Enter PIN to stop" style="text-align:center;font-weight:800;" />
+        <button class="btn-teal" onclick="verifyStopPin()">CONFIRM STOP SOS</button>
+      </div>
+    </div>
+
+    <!-- 15. GUARDIAN MONITOR -->
+    <div id="scrGuardian" class="screen">
+      <div class="hdr"><div class="back-bar"><button class="hdr-btn" onclick="showTab('scrHome')">←</button><div><h2>Guardian Live Monitor</h2><div class="hdr-sub" id="gMode">MODE: STANDBY</div></div></div></div>
+      <div class="pad">
+        <div class="card" id="gBody">No active alert. Try triggering SOS → entering Duress PIN (<code>9999</code>) to see covert alert!</div>
+      </div>
+    </div>
+
+    <!-- 16. CALCULATOR STEALTH -->
+    <div id="scrCalc" class="screen calc-screen">
+      <div style="color:#9a9aa6;font-size:14px;margin-bottom:auto;">Calculator</div>
+      <div id="calcDisp" style="text-align:right;font-size:48px;font-weight:700;padding:10px 4px;">0</div>
+      <div class="calc-grid">
+        <button class="cbtn op" onclick="cKey('C')">C</button><button class="cbtn op" onclick="cKey('B')">⌫</button><button class="cbtn op" onclick="cKey('%')">%</button><button class="cbtn op" onclick="cKey('/')">÷</button>
+        <button class="cbtn" onclick="cKey('7')">7</button><button class="cbtn" onclick="cKey('8')">8</button><button class="cbtn" onclick="cKey('9')">9</button><button class="cbtn op" onclick="cKey('*')">×</button>
+        <button class="cbtn" onclick="cKey('4')">4</button><button class="cbtn" onclick="cKey('5')">5</button><button class="cbtn" onclick="cKey('6')">6</button><button class="cbtn op" onclick="cKey('-')">-</button>
+        <button class="cbtn" onclick="cKey('1')">1</button><button class="cbtn" onclick="cKey('2')">2</button><button class="cbtn" onclick="cKey('3')">3</button><button class="cbtn op" onclick="cKey('+')">+</button>
+        <button class="cbtn" style="grid-column:span 2;" onclick="cKey('0')">0</button><button class="cbtn" onclick="cKey('.')">.</button><button class="cbtn eq" onclick="cKey('=')">=</button>
+      </div>
+    </div>
+
+    <!-- 17. FAKE CALL -->
+    <div id="scrCall" class="screen call-screen">
+      <div><div style="color:#9aa4b2;">Incoming call…</div><div style="font-size:34px;font-weight:800;margin-top:8px;">Baba</div><div style="color:#b0b8c5;">+880 1711-000999</div></div>
+      <div style="width:100px;height:100px;border-radius:99px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;">B</div>
+      <div style="display:flex;gap:48px;">
+        <button style="width:66px;height:66px;border-radius:99px;border:0;background:#dc2626;color:#fff;font-size:24px;cursor:pointer;" onclick="showTab('scrHome')">✕</button>
+        <button style="width:66px;height:66px;border-radius:99px;border:0;background:#16a34a;color:#fff;font-size:24px;cursor:pointer;" onclick="toast('Call answered! Escape safely.')">📞</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav" id="bnav" style="display:none;">
+      <button class="bnav-item active" onclick="showTab('scrHome')"><span>🛡️</span>Shield</button>
+      <button class="bnav-item" onclick="showTab('scrMap')"><span>🗺️</span>Safe Map</button>
+      <button class="bnav-item" onclick="showTab('scrContacts')"><span>👥</span>Guardians</button>
+      <button class="bnav-item" onclick="showTab('scrVault')"><span>🔒</span>Vault</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let authReg = true, sosMode = 'STANDBY', sosSec = 0, sosTimerId = null, walkTimerId = null, sirenCtx = null, sirenIv = null, calcVal = '0';
+    let userLat = 23.7465, userLng = 90.3760, mapObj = null;
+    const DB = {
+      users: () => JSON.parse(localStorage.getItem('ws_users') || '[]'),
+      saveUsers: u => localStorage.setItem('ws_users', JSON.stringify(u)),
+      curId: () => localStorage.getItem('ws_cur') || '',
+      uk: k => `ws_${localStorage.getItem('ws_cur')}_${k}`,
+      get: (k, d) => { const v = localStorage.getItem(`ws_${localStorage.getItem('ws_cur')}_${k}`); return v ? JSON.parse(v) : d; },
+      set: (k, v) => localStorage.setItem(`ws_${localStorage.getItem('ws_cur')}_${k}`, JSON.stringify(v))
+    };
+    const pins = [
+      {title:'Dhanmondi Police Box',cat:'POLICE',lat:23.7465,lng:90.3760,phone:'02-9111234'},
+      {title:'Mohammadpur Thana',cat:'POLICE',lat:23.7654,lng:90.3586,phone:'01320-040404'},
+      {title:'City General Hospital',cat:'HOSPITAL',lat:23.7511,lng:90.3812,phone:'10616'},
+      {title:'Dhaka Medical College',cat:'HOSPITAL',lat:23.7259,lng:90.3976,phone:'02-55165088'},
+      {title:'Green Road 24/7 Pharmacy',cat:'PHARMACY',lat:23.7438,lng:90.3854,phone:'01700-112233'},
+      {title:'Poorly Lit Shortcut Lane',cat:'UNSAFE',lat:23.7493,lng:90.3712,phone:'999'}
+    ];
+    function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2600); }
+    function showScreen(id){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      const tabScreens=['scrHome','scrMap','scrContacts','scrVault'];
+      document.getElementById('bnav').style.display = tabScreens.includes(id) ? 'flex' : 'none';
+      if(id==='scrMap') setTimeout(initMap,100);
+      if(id==='scrContacts') renderContacts();
+      if(id==='scrVault') renderVault();
+      if(id==='scrReport') renderReports();
+      if(id==='scrGuardian') renderGuardian();
+    }
+    function showTab(id){
+      showScreen(id);
+      const idx=['scrHome','scrMap','scrContacts','scrVault'].indexOf(id);
+      document.querySelectorAll('.bnav-item').forEach((b,i)=>b.classList.toggle('active',i===idx));
+      if(id==='scrHome') refreshHome();
+    }
+    function openAuth(reg){ authReg=reg; updateAuthUi(); showScreen('scrAuth'); }
+    function toggleAuth(){ authReg=!authReg; updateAuthUi(); }
+    function updateAuthUi(){
+      document.getElementById('authTitle').textContent = authReg ? 'Sign up' : 'Welcome back';
+      document.getElementById('authSubmit').textContent = authReg ? 'REGISTER' : 'LOGIN';
+      document.getElementById('authToggle').textContent = authReg ? 'Already registered? Tap to Login' : 'New user? Create an account';
+      document.getElementById('inUser').style.display = authReg ? 'block' : 'none';
+      document.getElementById('inPass2').style.display = authReg ? 'block' : 'none';
+    }
+    function submitAuth(){
+      const email=document.getElementById('inEmail').value.trim().toLowerCase();
+      const pass=document.getElementById('inPass').value;
+      if(!email || pass.length<4) return toast('Enter valid email & password (min 4 chars)');
+      let users=DB.users();
+      if(authReg){
+        const u=document.getElementById('inUser').value.trim() || email.split('@')[0];
+        if(pass!==document.getElementById('inPass2').value) return toast('Passwords do not match');
+        if(users.find(x=>x.email===email)) return toast('Email already registered');
+        const acc={id:Date.now().toString(),name:u,email,pass};
+        users.push(acc); DB.saveUsers(users); localStorage.setItem('ws_cur',acc.id);
+        toast('Welcome, '+u+'!');
+      } else {
+        const found=users.find(x=>x.email===email && x.pass===pass);
+        if(!found) return toast('Invalid email or password');
+        localStorage.setItem('ws_cur',found.id);
+        toast('Logged in as '+found.name);
+      }
+      sosMode='STANDBY';
+      if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{userLat=p.coords.latitude;userLng=p.coords.longitude;refreshHome();}); }
+      refreshHome(); showTab('scrHome');
+    }
+    function currentUser(){ return DB.users().find(x=>x.id===DB.curId()); }
+    function signOut(){
+      if(sosMode!=='STANDBY') return toast('Stop active SOS first!');
+      stopSiren(); localStorage.removeItem('ws_cur'); showScreen('scrAuth'); toast('Signed out cleanly');
+    }
+    function refreshHome(){
+      const u=currentUser(); if(!u) return;
+      document.getElementById('homeGreeting').textContent='Hello, '+u.name;
+      const cs=DB.get('contacts',[]);
+      document.getElementById('homeMeta').textContent=`GPS ${userLat.toFixed(4)}, ${userLng.toFixed(4)} • ${cs.length} Guardians`;
+      document.getElementById('statusPill').textContent = sosMode==='SOS' ? 'SOS LIVE' : 'STANDBY';
+    }
+    function addContact(){
+      const n=document.getElementById('cName').value.trim(), p=document.getElementById('cPhone').value.trim(), r=document.getElementById('cRel').value.trim()||'Guardian';
+      if(!n||!p) return toast('Name & phone required');
+      const cs=DB.get('contacts',[]); cs.push({id:Date.now(),n,p,r}); DB.set('contacts',cs);
+      document.getElementById('cName').value=''; document.getElementById('cPhone').value=''; document.getElementById('cRel').value='';
+      renderContacts(); refreshHome(); toast('Guardian saved to your account!');
+    }
+    function renderContacts(){
+      const cs=DB.get('contacts',[]);
+      document.getElementById('contactList').innerHTML = cs.length ? cs.map(c=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.n}</strong><div style="font-size:12px;color:#6b5a7a;">${c.p} • ${c.r}</div></div><button class="link-btn" onclick="delContact(${c.id})">Delete</button></div>`).join('') : '<div class="card" style="color:#7d6a8a;font-size:12px;">No guardians yet. Add your trusted contacts above.</div>';
+    }
+    function delContact(id){ DB.set('contacts', DB.get('contacts',[]).filter(c=>c.id!==id)); renderContacts(); refreshHome(); }
+    function savePins(){
+      const r=document.getElementById('setRealPin').value.trim(), d=document.getElementById('setDuressPin').value.trim();
+      if(r.length>=4) DB.set('realPin',r);
+      if(d.length>=4) DB.set('duressPin',d);
+      toast('Private PINs saved for your account!');
+    }
+    function renderVault(){
+      const u=currentUser();
+      document.getElementById('vaultAccInfo').textContent = u ? `Account: ${u.name} (${u.email})` : '';
+      const ss=DB.get('sessions',[]);
+      document.getElementById('sessionList').innerHTML = ss.length ? ss.map(s=>`<div class="card"><strong>${s.id}</strong> • <span style="color:#e6396e;font-weight:700;font-size:11px;">${s.mode}</span><div style="font-size:11px;color:#6b5a7a;">Trigger: ${s.src} • ${s.time}</div></div>`).join('') : '<div class="card" style="font-size:12px;color:#7d6a8a;">No SOS sessions yet.</div>';
+    }
+    function startSos(src){
+      sosMode='SOS'; sosSec=0;
+      const ss=DB.get('sessions',[]); ss.unshift({id:'WS-'+Date.now().toString().slice(-6),mode:'NORMAL',src,time:new Date().toLocaleTimeString()}); DB.set('sessions',ss);
+      document.getElementById('sosCoords').textContent=`GPS: ${userLat.toFixed(5)}, ${userLng.toFixed(5)}`;
+      document.getElementById('smsStatus').textContent='Status: SOS ACTIVE • Tracking live';
+      clearInterval(sosTimerId);
+      sosTimerId=setInterval(()=>{sosSec++;document.getElementById('sosTimer').textContent=String(Math.floor(sosSec/60)).padStart(2,'0')+':'+String(sosSec%60).padStart(2,'0');},1000);
+      showScreen('scrSos');
+    }
+    function verifyStopPin(){
+      const pin=document.getElementById('stopPin').value.trim();
+      const real=DB.get('realPin','1234'), dur=DB.get('duressPin','9999');
+      document.getElementById('stopPin').value='';
+      if(pin===real){ stopSosDirect(); }
+      else if(pin===dur){
+        sosMode='DURESS';
+        const ss=DB.get('sessions',[]); if(ss[0]) ss[0].mode='DURESS_SILENT'; DB.set('sessions',ss);
+        showTab('scrHome'); toast('SOS Safely Cancelled');
+      } else toast('Incorrect PIN');
+    }
+    function stopSosDirect(){ sosMode='STANDBY'; clearInterval(sosTimerId); document.getElementById('smsStatus').textContent='Status: Standby'; showTab('scrHome'); toast('SOS Stopped'); }
+    function renderGuardian(){
+      document.getElementById('gMode').textContent = sosMode==='DURESS' ? 'MODE: CRITICAL DURESS!' : sosMode==='SOS' ? 'MODE: SOS ACTIVE' : 'MODE: STANDBY';
+      document.getElementById('gBody').innerHTML = sosMode==='DURESS' ? '<strong style="color:#dc2626;">⚠ COVERT DURESS ALERT!</strong><p style="font-size:12px;margin-top:6px;">User entered fake-cancel PIN. Tracking continues silently at '+userLat.toFixed(5)+', '+userLng.toFixed(5)+'.</p>' : sosMode==='SOS' ? 'Streaming live GPS: '+userLat.toFixed(5)+', '+userLng.toFixed(5) : 'No active emergency. Trigger SOS and enter Duress PIN <code>9999</code> to test covert monitoring!';
+    }
+    function hav(a,b,c,d){const R=6371,dL=(c-a)*Math.PI/180,dN=(d-b)*Math.PI/180;const x=Math.sin(dL/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dN/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+    function openNearby(cat){
+      showScreen('scrNearby');
+      const list=pins.filter(p=>p.cat===cat).map(p=>({...p,km:hav(userLat,userLng,p.lat,p.lng)})).sort((a,b)=>a.km-b.km);
+      document.getElementById('nearbyList').innerHTML=list.map(p=>`<div class="card"><strong>${p.title}</strong><div style="font-size:12px;color:#0d7e8c;font-weight:700;">${p.km<1?(p.km*1000).toFixed(0)+' m':p.km.toFixed(2)+' km'} away • <a href="tel:${p.phone}" style="color:#0d7e8c;">${p.phone}</a></div></div>`).join('');
+    }
+    function submitReport(){
+      const desc=document.getElementById('repDesc').value.trim(); if(!desc) return toast('Describe incident');
+      const reps=DB.get('reports',[]); reps.unshift({cat:document.getElementById('repCat').value,desc,anon:document.getElementById('repAnon').checked,time:new Date().toLocaleTimeString()}); DB.set('reports',reps);
+      document.getElementById('repDesc').value=''; renderReports(); toast('Saved to your account & Safe Map!');
+    }
+    function renderReports(){
+      const reps=DB.get('reports',[]);
+      document.getElementById('reportList').innerHTML=reps.map(r=>`<div class="card"><strong style="color:#be123c;font-size:12px;">${r.cat}${r.anon?' (Anonymous)':''}</strong><div style="font-size:13px;">${r.desc}</div><div style="font-size:11px;color:#7d6a8a;">${r.time}</div></div>`).join('');
+    }
+    function startWalk(){
+      let sec=(parseInt(document.getElementById('walkMins').value)||15)*60;
+      document.getElementById('walkBox').style.display='block';
+      clearInterval(walkTimerId);
+      walkTimerId=setInterval(()=>{sec--;document.getElementById('walkClock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(sec<=0){clearInterval(walkTimerId);startSos('WALK_TIMEOUT');}},1000);
+    }
+    function stopWalk(){ clearInterval(walkTimerId); document.getElementById('walkBox').style.display='none'; toast('Safe arrival confirmed!'); }
+    function toggleSiren(){
+      if(sirenIv){ stopSiren(); toast('Siren stopped'); return; }
+      sirenCtx = new (window.AudioContext||window.webkitAudioContext)(); let hi=true;
+      const beep=()=>{const o=sirenCtx.createOscillator(),g=sirenCtx.createGain();o.frequency.value=hi?960:640;g.gain.value=.25;o.connect(g);g.connect(sirenCtx.destination);o.start();setTimeout(()=>o.stop(),360);hi=!hi;};
+      beep(); sirenIv=setInterval(beep,420); document.getElementById('sirenLbl').textContent='STOP SIREN'; toast('LOUD SIREN ON!');
+    }
+    function stopSiren(){ clearInterval(sirenIv); sirenIv=null; if(sirenCtx){sirenCtx.close();sirenCtx=null;} const l=document.getElementById('sirenLbl'); if(l) l.textContent='LOUD SIREN'; }
+    function startFakeCall(){ showScreen('scrCall'); }
+    function openCalc(){ calcVal='0'; document.getElementById('calcDisp').textContent='0'; showScreen('scrCalc'); }
+    function cKey(k){
+      if(k==='C') calcVal='0';
+      else if(k==='B') calcVal=calcVal.length>1?calcVal.slice(0,-1):'0';
+      else if(k==='='){ if(calcVal==='911'){ showTab('scrHome'); return toast('WomenShield Unlocked!'); } try{ calcVal=String(Function('return ('+calcVal+')')()); }catch{ calcVal='Err'; } }
+      else calcVal = (calcVal==='0' && k!=='.') ? k : calcVal+k;
+      document.getElementById('calcDisp').textContent=calcVal;
+    }
+    function initMap(){
+      if(!mapObj){
+        mapObj=L.map('liveMap').setView([userLat,userLng],14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapObj);
+        pins.forEach(p=>L.marker([p.lat,p.lng]).addTo(mapObj).bindPopup(`<b>${p.title}</b><br>${p.cat}`));
+        L.circleMarker([userLat,userLng],{radius:8,color:'#e6396e',fillOpacity:1}).addTo(mapObj).bindPopup('You');
+      } else { mapObj.invalidateSize(); }
+    }
+  </script>
 </body>
 </html>
